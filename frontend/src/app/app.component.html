@@ -1,0 +1,96 @@
+
+<div class="container">
+  <h1>Employee Management System</h1>
+  <p>Manage your employees and departments</p>
+
+  <div *ngIf="message" class="success">{{ message }}</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <section class="form-section">
+    <h2>{{ editingId === null ? 'Add Employee' : 'Update Employee' }}</h2>
+
+    <form [formGroup]="employeeForm" (ngSubmit)="submit()">
+      <label>First Name</label>
+      <input type="text" formControlName="firstName" />
+
+      <label>Last Name</label>
+      <input type="text" formControlName="lastName" />
+
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+
+      <label>Phone</label>
+      <input type="text" formControlName="phone" />
+
+      <label>Job Title</label>
+      <input type="text" formControlName="jobTitle" />
+
+      <label>Salary</label>
+      <input type="number" formControlName="salary" />
+
+      <label>Date of Joining</label>
+      <input type="date" formControlName="dateOfJoining" />
+
+      <label>Department</label>
+      <select formControlName="departmentId">
+        <option [ngValue]="0">Select Department</option>
+        <option *ngFor="let department of departments"
+                [ngValue]="department.id">
+          {{ department.name }}
+        </option>
+      </select>
+
+      <button type="submit">
+        {{ editingId === null ? 'Add Employee' : 'Update Employee' }}
+      </button>
+
+      <button type="button" (click)="resetForm()">Clear</button>
+    </form>
+  </section>
+
+  <section class="employee-section">
+    <h2>Employee List</h2>
+
+    <input
+      type="text"
+      placeholder="Search employees..."
+      [(ngModel)]="searchText"
+      [ngModelOptions]="{standalone: true}"
+      (keyup.enter)="onSearch()"
+    />
+    <button type="button" (click)="onSearch()">Search</button>
+
+    <p *ngIf="loading">Loading employees...</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Job Title</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let employee of employees">
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.jobTitle }}</td>
+          <td>{{ employee.salary | currency:'INR' }}</td>
+          <td>
+            <button type="button" (click)="edit(employee)">Edit</button>
+            <button type="button" (click)="delete(employee)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!loading && employees.length === 0">
+      No employees found.
+    </p>
+  </section>
+</div>
