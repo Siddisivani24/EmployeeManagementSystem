@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Employee Management System
 
 A beginner-friendly full-stack Employee Management System built with Angular 20, ASP.NET Core 10 Web API, Entity Framework Core 10, and SQL Server.
@@ -68,3 +69,6 @@ EmployeeManagementSystem/
 
 ## Important
 This is a portfolio starter project, not a production HR/payroll system. Before production use, add authentication/authorization, audit logs, pagination, automated tests, and secure deployment configuration. Do not commit real credentials or secrets.
+=======
+# EmployeeManagementSystem
+>>>>>>> e760baecd87f93874a8b160f69a94285a56ea3f6
